@@ -1,5 +1,31 @@
 If you find a missing Stripe behavior in StripeMock, feel free to create an issue and/or pull request for it.
 
+### Discovering what you need to implement
+
+Most likely when you ran your tests, you saw something like the following:
+
+    WARNING: Unrecognized method + url: [post /v1/unrecongnized_method]
+
+but with `unrecongnized_method` replaced with the url of your desired, unimplemented api endpoint. This is your starting point; you'll see this be used in a request handler file. For example, to handle `post /v1/customers`, you would see this in the StripeMock codebase:
+
+```ruby
+# lib/stripe_mock/request_handlers/customers.rb
+module StripeMock
+  module RequestHandlers
+    module Customers
+
+      def Customers.included(klass)
+        klass.add_handler 'post /v1/customers', :new_customer
+      end
+
+      def new_customer(route, method_url, params, headers)
+        # ...
+      end
+    end
+  end
+end
+```
+
 ### Modifying an Existing Resource Behavior
 
 The resource request handlers are all in `lib/stripe_mock/request_handlers/`. Most likely you will need to modify one of these files.
