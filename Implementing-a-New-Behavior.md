@@ -1,4 +1,4 @@
-If you find a missing Stripe behavior in StripeMock, feel free to create an issue and/or pull request for it.
+First of all, thank you for your interest in contributing! If you find a missing Stripe behavior in StripeMock, feel free to create an issue and/or pull request for it. The following is helpful information on how to get started.
 
 ### Discovering what you need to implement
 
@@ -42,8 +42,22 @@ The Customer resource is the most complete example. Start by studying these file
 - `stripe_mock/instance.rb`: The engine that mocks stripe. Include your new module here
 - `stripe_mock.rb`: require your new request_handler here.
 
+### Live Testing
+
+When developing on StripeMock, you want to write tests that reflect Stripe's actual behavior. Fortunately StripeMock has a way to verify your tests against Stripe's live test servers (albeit it's a bit crude). Here's how:
+
+1) Tag your `it` / `context` / `describe` with `:live => true`. For example:
+
+```ruby
+describe "Validation", :live => true do
+  let(:params) { stripe_helper.create_plan_params }
+  # ...
+```
+
+2) *(Optional, but recommended)* Open up `spec/support/stripe_examples.rb` and comment out all irrelevant `it_behaves_like` lines. This is useful because you don't want to waste time running so many slow tests that don't pertain to what you're working on. **Don't accidentally commit this change!**
+
+3) Run `bundle exec rspec -t live`
+
 ### Miscellaneous
 
 When developing make sure to add `StripeMock.toggle_debug(true)` when you need it. It'll give you helpful info on what's going on between the Stripe gem and the StripeMock instance.
-
-Thank you for your interest in contributing!
